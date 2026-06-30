@@ -1,0 +1,28 @@
+{
+  "name": "booking-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n server,worker -c blue,green \"tsx src/server.ts\" \"tsx src/worker.ts\"",
+    "dev:server": "tsx src/server.ts",
+    "dev:worker": "tsx src/worker.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@temporalio/client": "^1.10.0",
+    "@temporalio/worker": "^1.10.0",
+    "better-sqlite3": "^12.11.1",
+    "fastify": "^4.27.0"
+  },
+  "devDependencies": {
+    "@temporalio/testing": "^1.18.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20.14.0",
+    "concurrently": "^8.2.0",
+    "tsx": "^4.11.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
